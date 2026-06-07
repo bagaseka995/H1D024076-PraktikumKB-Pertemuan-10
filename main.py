@@ -9,17 +9,13 @@ from selection import roulette_wheel_selection, tournament_selection
 from crossover import one_point_crossover, two_point_crossover, uniform_crossover
 from mutation import swap_mutation, inversion_mutation, uniform_mutation
 
-# Data barang: (nama, nilai, berat)
+# Data barang: (nama, keuntungan, ukuran)
 barang = [
-    ("Barang1", 60, 10),
-    ("Barang2", 100, 20),
-    ("Barang3", 120, 30),
-    ("Barang4", 90, 25),
-    ("Barang5", 69, 11),
-    ("Barang6", 70, 9),
-    ("Barang7", 80, 15),
-    ("Barang8", 90, 10),
-    ("Barang9", 25, 3)
+    ("Barang1", 10, 5),
+    ("Barang2", 40, 4),
+    ("Barang3", 30, 6),
+    ("Barang4", 50, 3),
+    ("Barang5", 35, 7)
 ]
 
 def run_ga(jumlah_generasi, jumlah_populasi, prob_crossover, prob_mutasi, kapasitas_tas):
@@ -128,11 +124,11 @@ def run_ga(jumlah_generasi, jumlah_populasi, prob_crossover, prob_mutasi, kapasi
     for item in selected_items:
         print(f"  {item}")
 
-# Menjalankan GA dengan parameter modul
+# Menjalankan GA dengan parameter modul (Ukuran Maksimal Gudang = 15)
 run_ga(
     jumlah_generasi=50,
     jumlah_populasi=20,
     prob_crossover=0.5,
     prob_mutasi=0.1,
-    kapasitas_tas=50
+    kapasitas_tas=15
 )
